@@ -1,0 +1,428 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #fce4e8 0%, #f8d5e0 40%, #ffd9e8 100%);
+    font-family: 'Segoe UI', 'Pacifico', Roboto, 'Helvetica Neue', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Декоративные цветы на фоне */
+body::before {
+    content: "🌸🌷🌹🌺🌻";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 40px;
+    opacity: 0.3;
+    transform: rotate(-15deg);
+    white-space: nowrap;
+    animation: sway 10s ease-in-out infinite;
+    pointer-events: none;
+}
+
+body::after {
+    content: "🌼💐🌷🌸🌹";
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 45px;
+    opacity: 0.3;
+    transform: rotate(10deg);
+    animation: swayReverse 12s ease-in-out infinite;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    font-weight: 700;
+    color: #6b2e4a;
+    text-shadow: 3px 3px 0 #ffb3c6, 6px 6px 0 rgba(255, 255, 255, 0.6), 8px 8px 0 rgba(255, 192, 203, 0.5);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    animation: float 3s ease-in-out infinite;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 15px;
+    position: relative;
+    z-index: 2;
+}
+
+h1::before, h1::after {
+    content: "✨";
+    font-size: 2rem;
+    position: absolute;
+    opacity: 0.8;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+h1::before {
+    left: -20px;
+    top: -10px;
+    transform: rotate(-20deg);
+}
+
+h1::after {
+    right: -20px;
+    bottom: -10px;
+    transform: rotate(20deg);
+    animation-delay: 1s;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 5px;
+}
+
+input, select, button {
+    font-size: 1.15rem;
+    padding: 16px 25px;
+    margin: 8px;
+    border: none;
+    border-radius: 60px;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: min(320px, 90%);
+    max-width: 100%;
+    box-shadow: 0 10px 25px rgba(180, 80, 120, 0.25);
+}
+
+input {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    border: 3px solid transparent;
+    background-image: linear-gradient(white, white), linear-gradient(45deg, #ffb7c9, #ff8da1);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #4d2e3b;
+    font-weight: 500;
+    position: relative;
+}
+
+input::placeholder {
+    color: #b38597;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+}
+
+input:focus::placeholder {
+    transform: translateX(10px);
+    opacity: 0.4;
+}
+
+input:focus {
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 0 15px 30px #ffacc0;
+}
+
+select {
+    background: white;
+    border: 3px solid #ffb7c9;
+    color: #5a3a44;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23b35f7a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 20px;
+    padding-right: 50px;
+}
+
+select:hover {
+    border-color: #ff8da1;
+    background-color: #fff9fb;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px #ffb8cc;
+}
+
+button {
+    background: linear-gradient(135deg, #ff8faa, #ff6b8b);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: 3px solid white;
+    width: min(270px, 80%);
+    letter-spacing: 2px;
+    box-shadow: 0 8px 0 #b35f7a, 0 15px 30px rgba(200, 100, 130, 0.5);
+    transform: translateY(0);
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: "✨";
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    opacity: 0;
+    transition: left 0.4s ease, opacity 0.3s ease;
+}
+
+button::after {
+    content: "✨";
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    opacity: 0;
+    transition: right 0.4s ease, opacity 0.3s ease;
+}
+
+button:hover::before {
+    left: 15px;
+    opacity: 1;
+}
+
+button:hover::after {
+    right: 15px;
+    opacity: 1;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff7a9a, #ff5277);
+    transform: translateY(-5px);
+    box-shadow: 0 13px 0 #b35f7a, 0 20px 35px #f98aa8;
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: 0 5px 0 #b35f7a, 0 12px 25px #ffb0c3;
+}
+
+#output {
+    margin-top: 40px;
+    padding: 25px 35px;
+    background: rgba(255, 245, 250, 0.98);
+    backdrop-filter: blur(10px);
+    border-radius: 80px 20px 80px 20px;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    color: #4f2842;
+    font-weight: 600;
+    text-align: center;
+    max-width: 700px;
+    width: 95%;
+    border: 4px dashed #ff9eb5;
+    box-shadow: 0 25px 45px #fec5d9, 0 0 0 8px rgba(255, 255, 255, 0.8) inset;
+    line-height: 1.5;
+    transition: all 0.5s ease;
+    word-break: break-word;
+    position: relative;
+    z-index: 5;
+    animation: glow 2s ease-in-out infinite;
+}
+
+#output:hover {
+    transform: scale(1.02);
+    border-style: solid;
+    background: rgba(255, 250, 252, 1);
+    box-shadow: 0 30px 50px #feb0c8, 0 0 0 10px white inset;
+}
+
+.conffeti {
+    position: fixed;
+    top: -10vh;
+    width: 10px;
+    height: 18px;
+    background: #ffb3c6;
+    opacity: 0.8;
+    border-radius: 2px 10px 10px 2px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 5px 5px rgba(255, 150, 150, 0.3));
+}
+
+.conffeti:nth-child(odd) {
+    background: linear-gradient(135deg, #ffd966, #ffb347);
+    transform: rotate(15deg);
+    border-radius: 50% 2px 50% 2px;
+}
+
+.conffeti:nth-child(3n) {
+    background: linear-gradient(135deg, #f4acb7, #e68194);
+    width: 14px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.conffeti:nth-child(5n+2) {
+    background: linear-gradient(135deg, #b8e0d2, #8ec4b0);
+    transform: rotate(-20deg);
+    border-radius: 0 50% 0 50%;
+}
+
+.conffeti:nth-child(7n+4) {
+    background: linear-gradient(135deg, #c1a0f5, #a579e0);
+    width: 12px;
+    height: 16px;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) rotate(360deg) scale(1.2);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.8; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.3) rotate(10deg); }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-15deg) translateX(0); }
+    50% { transform: rotate(-5deg) translateX(10px); }
+}
+
+@keyframes swayReverse {
+    0%, 100% { transform: rotate(10deg) translateX(0); }
+    50% { transform: rotate(0deg) translateX(-10px); }
+}
+
+@keyframes glow {
+    0%, 100% { border-color: #ff9eb5; }
+    50% { border-color: #ff6b8b; }
+}
+
+/* Специфичные правки для маленьких экранов */
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+        justify-content: flex-start;
+        min-height: 100vh;
+    }
+
+    body::before {
+        font-size: 30px;
+        top: 10px;
+        left: 10px;
+        opacity: 0.2;
+    }
+
+    body::after {
+        font-size: 35px;
+        bottom: 10px;
+        right: 10px;
+        opacity: 0.2;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 0 #ffb3c6, 4px 4px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    h1::before, h1::after {
+        font-size: 1.5rem;
+    }
+
+    h1::before {
+        left: -10px;
+    }
+
+    h1::after {
+        right: -10px;
+    }
+
+    input, select, button {
+        font-size: 1rem;
+        padding: 14px 20px;
+        margin: 6px;
+        width: min(300px, 95%);
+    }
+
+    select {
+        background-position: right 15px center;
+        background-size: 18px;
+        padding-right: 45px;
+    }
+
+    button {
+        padding: 15px 25px;
+        margin-top: 15px;
+    }
+
+    button::before, button::after {
+        display: none;
+    }
+
+    #output {
+        margin-top: 30px;
+        padding: 20px 22px;
+        border-width: 3px;
+        border-radius: 60px 15px 60px 15px;
+        box-shadow: 0 20px 35px #fec5d9, 0 0 0 6px white inset;
+        font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+    }
+
+    .conffeti {
+        width: 7px;
+        height: 12px;
+    }
+    
+    .conffeti:nth-child(3n) {
+        width: 10px;
+        height: 7px;
+    }
+    
+    .conffeti:nth-child(7n+4) {
+        width: 9px;
+        height: 12px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    input, select, button {
+        width: 98%;
+        font-size: 0.95rem;
+        padding: 12px 16px;
+    }
+    
+    #output {
+        font-size: 1rem;
+        padding: 15px 18px;
+        border-radius: 40px 10px 40px 10px;
+    }
+}
+
+/* Плавная прокрутка */
+html {
+    scroll-behavior: smooth;
+}
